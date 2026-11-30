@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UofU Teapot Rendering Competition 2026</title>
+  <link rel="icon" type="image/png" href="media/favicon.png" />
+  <link rel="stylesheet" href="web/styles.css" />
+</head>
+
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>UofU Teapot Rendering Competition 2026</h1>
+    </header>
+
+    <div class="notes intro-notes">
+      Back in August, I decided that for this year's TRC I wanted to write a renderer that could render a nice looking
+      sunset. Along the way I was musing about rendering light shafts illuminated through stained glass which led me to
+      consider bidirectional path tracing. I've spent perhaps a bit too much time developing the renderer and ended up
+      with many features!
+      <ul>
+        <li>Multiple path integrators - DI, PT, VPT, SVPT, BPT</li>
+        <li>Surface and volume scattering with heterogeneous participating media</li>
+        <li>Advanced Bidirectional Path Tracing - configurable subpath count delta-tracking bidirectional path tracing
+          with spectral IoR and RGB MIS</li>
+        <li>Material Models - Diffuse & coated diffuse, specular dielectrics & conductors, anisotropic Smith
+          shadowing-masking
+          Trowbridge-Reitz/GGX microfacet dielectrics & conductors, and material mixtures</li>
+        <li>Lightings Models - Cosine power lobe emission area lights (no mesh lights yet though), point lights,
+          directional lights, and constant background lighting</li>
+        <li>Owen-scrambled padded Sobol low-discrepancy sampling</li>
+        <li>Gamma correction and UC2 Filmic tone mapping curve</li>
+        <li>Generic binary SAH BVH used for instance-level and trimesh intersection acceleration</li>
+      </ul>
+
+      To create the renderings below, my renderer traced a total of 429,952,204,800 paths across all scenes.
+    </div>
+
+    <section class="submission" id="cloud-gazing">
+      <h2>Submission 1 - Cloud Gazing</h2>
+      <img id="submission-image" class="media" src="media/sunset.png" alt="A dramatic sunset with a teapot-shaped cloud"
+        data-fullscreen-id="cloud-gazing" />
+      <div class="notes">
+        <p>
+          This scene uses the earth's geometry for the atmosphere and ocean and uses a single light source for all
+          lighting; the atmosphere is a heterogeneous medium with Rayleigh scattering and exponential density falloff
+          while the clouds use approximate Mie scattering and are generated from three procedural models.</p>
+
+        <p>The render used BPT with equal subpath counts, 4K resolution, 432 spp, maximum 128 segments and took about
+          5.5 hours.</p>
+      </div>
+    </section>
+
+    <section class="submission" id="teapot-photoshoot">
+      <h2>Submission 2 - Teapot Photoshoot</h2>
+      <video id="submission-video" class="media" src="media/photoshoot.mp4" controls loop playsinline preload="metadata"
+        data-fullscreen-id="teapot-photoshoot">
+        Your browser does not support HTML5 video.
+      </video>
+      <div class="notes">
+        <p>For this scene I wanted to highlight some capabilities of my renderer with the following teapots:
+        <ul>
+          <li>Milled teapot - anisotropic conductor with complex IoR mapped from edge-tint</li>
+          <li>Crystal teapot - spectral IoR using the Cauchy IoR model</li>
+          <li>Jade teapot - rough dielectric surface with procedural interior volume for path-traced sub-surface
+            scattering</li>
+        </ul>
+        </p>
+
+        <p>
+          The animation is 24fps, 720p with the following settings per scene:
+        <ul>
+          <li>Milled teapot - BPT equal subpath counts, 256spp, 16 segments</li>
+          <li>Crystal teapot - spectral BPT equal subpath counts, 512spp, 32 segments</li>
+          <li>Jade teapot - BPT 3:1 camera to light subpath ratio, 512spp, 32 segments</li>
+        </ul>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="fullscreen-viewer" class="fullscreen-viewer" hidden></div>
+
+  <script src="web/script.js"></script>
+</body>
+
+</html>

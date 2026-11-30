@@ -1,0 +1,108 @@
+:root {
+  --bg: #ccc8c4;
+  --text: #1a1918;
+  --accent: #cc0000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  width: min(1280px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+}
+
+.page-header {
+  padding-bottom: 0.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.submission {
+  margin-bottom: 2rem;
+}
+
+.submission h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--accent);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  background-color: #000;
+}
+
+.notes {
+  margin-top: 0.625rem;
+  min-height: 2.5rem;
+}
+
+.intro-notes {
+  margin: 0 0 1.5rem;
+  min-height: 0;
+}
+
+.notes p {
+  margin: 0 0 1rem;
+}
+
+/* Fullscreen viewer: no buttons, no border, edge-to-edge */
+.fullscreen-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.fullscreen-viewer[hidden] {
+  display: none;
+}
+
+.fullscreen-viewer img,
+.fullscreen-viewer video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
